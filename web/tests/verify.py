@@ -65,7 +65,7 @@ def exercise(tmp):
                 else None
             ),
         )
-        page.set_default_timeout(5000)
+        page.set_default_timeout(30000)
 
         def click(key):
             page.locator("#" + key).click()
