@@ -1,0 +1,17 @@
+{
+  "name": "模拟订单核对",
+  "steps": [
+    {
+      "id": "sheet_reconcile",
+      "options": {
+        "left_key": "订单号",
+        "right_key": "订单号",
+        "left_amount": "金额",
+        "right_amount": "金额",
+        "fee_rate": "0",
+        "tolerance": "0",
+        "trace": true
+      }
+    }
+  ]
+}

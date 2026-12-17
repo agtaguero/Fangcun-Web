@@ -1,0 +1,72 @@
+{
+  "synthetic": true,
+  "started_utc": "2026-12-12T02:32:23+00:00",
+  "version": "1.1.0",
+  "appimage_sha256": "3835770b067187b5ef77380f21842c04c53b24e2af83efa8832c8abd9bc82823",
+  "system": "Debian GNU/Linux 13 (trixie)",
+  "arch": "x86_64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cpu_max": "400000 100000",
+  "openpyxl": "3.1.5",
+  "cli": "cli --flow flow.json -o 输出 模拟订单.csv 模拟到账.csv",
+  "left_records": 10160,
+  "right_records": 10050,
+  "distinct_orders": 10000,
+  "exceptions": 270,
+  "trace_records": 550,
+  "groups": {
+    "仅左表": 50,
+    "仅右表": 30,
+    "金额不符": 100,
+    "笔数不符": 60,
+    "金额和笔数不符": 30,
+    "一致": 9730
+  },
+  "amounts_cny_cents": {
+    "左表金额": 258793031,
+    "右表金额": 256713645,
+    "差额（左减右）": 2079386,
+    "左表手续费": 1552670,
+    "左表扣费后": 257240361,
+    "差额（扣费后减右）": 526716
+  },
+  "fee_percent": "0.6",
+  "tolerance_cents": 0,
+  "verified_per_run": {
+    "全部明细": 10000,
+    "差异明细": 270,
+    "异常定位": 550,
+    "对账概览": 20
+  },
+  "runs": [
+    {
+      "run": 1,
+      "wall_seconds": 2.264,
+      "verified": true,
+      "xlsx_sha256": "c905bb4caa5848942422e9c2fd5f8c3d9460844e40c1783b829ee02e6099b848",
+      "xlsx_bytes": 474647
+    },
+    {
+      "run": 2,
+      "wall_seconds": 1.655,
+      "verified": true,
+      "xlsx_sha256": "3a38b076b47337e7ba442e867d05dd8040167d68c70f6ccc36c5d77d8dbc4502",
+      "xlsx_bytes": 474646
+    },
+    {
+      "run": 3,
+      "wall_seconds": 1.574,
+      "verified": true,
+      "xlsx_sha256": "7a41bc63ca878cbe9e65ba7c37621f84e01c19d6a4c71261ed65fb0cf72a237c",
+      "xlsx_bytes": 474647
+    }
+  ],
+  "median_seconds": 1.655,
+  "retained_sha256": {
+    "模拟订单.csv": "8d0df64b83d9536c127552aae29befc4c188cf876ba6ad7cc3398de97223c7fb",
+    "模拟到账.csv": "e7ae6d981e568e97d0173af55d95ef79d3b22317c9502340726990921010d6b9",
+    "两表对账.xlsx": "7a41bc63ca878cbe9e65ba7c37621f84e01c19d6a4c71261ed65fb0cf72a237c",
+    "flow.json": "b9bbcdd1f038f86b62ae75568f6a298831b9dec96c0fea58a782cad693d4b56f"
+  },
+  "prior_debug_calls": 1
+}

@@ -1,0 +1,13 @@
+{
+  "chromium": "156.0.8078.79",
+  "offline": true,
+  "source": "first-order/benchmark/results",
+  "verified_rows": {
+    "差异明细": 270,
+    "全部明细": 10000,
+    "对账概览": 20,
+    "异常定位": 550
+  },
+  "desktop_report_sha256": "7a41bc63ca878cbe9e65ba7c37621f84e01c19d6a4c71261ed65fb0cf72a237c",
+  "html_sha256": "d9bb6c404965edcad1e5888b5b9eb0fb17179ef45e32d0ca94746b2dc8623f99"
+}

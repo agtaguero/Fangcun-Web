@@ -1,0 +1,2682 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'sha256-33lgedwPE4RKLL6h9IcdPSFqtHr5pXp1vkNKcCLxuak='; style-src 'unsafe-inline'; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'">
+<title>方寸办公 · 两表对账</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzhBN0JGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzREM0FEQiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPgo8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTEgMTJoMjdsLTcgN0gxOHYxMmwtNyA3eiIvPjxwYXRoIGZpbGw9IiNkNGNjZmYiIGQ9Ik0yMSAyMmgxNkwyMSAzOHoiLz48L3N2Zz4K">
+<style>:root {
+  --ink: #212441;
+  --muted: #686f87;
+  --violet: #5946db;
+  --line: #e0e3ef;
+  --green: #0c856e;
+  --red: #bd4931;
+  color: var(--ink);
+  font: 14px/1.55 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f6f7fc;
+  letter-spacing: .05px
+}
+
+* {
+  box-sizing: border-box
+}
+
+body,
+h1,
+h2,
+p {
+  margin: 0
+}
+
+[hidden] {
+  display: none !important
+}
+
+body {
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased
+}
+
+svg:not(.art) {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit
+}
+
+button,
+a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: none;
+  padding: 0;
+  border: none;
+  text-decoration: none;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .5
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #aa9fff;
+  outline-offset: 2px
+}
+
+button:hover:not(:disabled),
+a:hover {
+  color: var(--violet)
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 96px));
+  margin: auto
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid var(--line)
+}
+
+.mast,
+.brand,
+nav,
+.intro,
+.actions,
+.sectionTitle,
+h2,
+.check,
+.lower,
+.practice,
+footer,
+footer>div,
+#pager,
+.tools {
+  display: flex;
+  align-items: center
+}
+
+.mast,
+.intro,
+.sectionTitle,
+.lower,
+footer {
+  justify-content: space-between;
+  gap: 12px
+}
+
+.mast {
+  height: 72px
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 760;
+  letter-spacing: .4px;
+  gap: 10px;
+  white-space: nowrap
+}
+
+.brand small {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: #5c48cf;
+  background: #f0edff;
+  letter-spacing: .6px
+}
+
+nav {
+  height: 100%;
+  gap: 26px
+}
+
+nav button {
+  position: relative;
+  height: 100%;
+  color: #555d79
+}
+
+nav button[aria-pressed=true] {
+  color: var(--violet)
+}
+
+nav button[aria-pressed=true]:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: #6751ee;
+  border-radius: 6px
+}
+
+#privacy {
+  font-size: 13px;
+  color: var(--green);
+  gap: 6px
+}
+
+.intro {
+  margin: 34px 0 23px;
+  align-items: flex-end
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.35;
+  letter-spacing: -.7px;
+  font-weight: 740;
+  margin-bottom: 8px
+}
+
+p,
+.small {
+  color: var(--muted)
+}
+
+.small {
+  font-size: 12.5px;
+  line-height: 1.65
+}
+
+.actions {
+  gap: 12px;
+  flex-wrap: wrap
+}
+
+.outline,
+.primary {
+  padding: 10px 16px;
+  min-height: 40px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.35
+}
+
+.outline {
+  border: 1px solid #dce0ec;
+  background: white;
+  box-shadow: 0 2px 3px #1b204203
+}
+
+.outline:hover:not(:disabled) {
+  background: #f9f8ff;
+  border-color: #c0b8f5
+}
+
+.primary {
+  background: var(--violet);
+  color: white;
+  box-shadow: 0 3px 9px #5844c523
+}
+
+.primary:hover:not(:disabled) {
+  background: #4936c5;
+  color: white
+}
+
+.primary:disabled {
+  opacity: 1;
+  background: #9d91ee;
+  box-shadow: none
+}
+
+.link {
+  font-size: 13px;
+  color: var(--violet);
+  gap: 4px
+}
+
+.link:hover:not(:disabled) {
+  text-decoration: underline
+}
+
+.link svg:not(.art) {
+  width: 16px;
+  height: 16px
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 20px
+}
+
+.card {
+  padding: 24px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid #e1e4f0;
+  box-shadow: 0 4px 8px #30396f03
+}
+
+h2 {
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 670;
+  gap: 9px
+}
+
+h2 svg:not(.art) {
+  color: var(--violet);
+  width: 21px;
+  height: 21px
+}
+
+.sectionTitle {
+  margin-bottom: 20px
+}
+
+.filepair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  position: relative
+}
+
+.side {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 620;
+  margin-bottom: 11px
+}
+
+.side b {
+  font-size: 12px;
+  font-weight: 650;
+  color: #5548ca;
+  background: #efedff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-right: 8px
+}
+
+#rightSlot .side b {
+  color: #0d866b;
+  background: #dcf7ef
+}
+
+.drop {
+  width: 100%;
+  background: #f8f8ff;
+  border: 1.5px dashed #c1baf4;
+  border-radius: 13px;
+  flex-direction: column;
+  padding: 16px 12px;
+  min-height: 148px;
+  font-size: 14px;
+  gap: 4px;
+  font-weight: 600
+}
+
+.drop .small {
+  font-weight: 400
+}
+
+.drop strong {
+  color: #5c48da;
+  font-weight: 600
+}
+
+#rightSlot .drop {
+  background: #f4fbfa;
+  border-color: #9edbcd
+}
+
+#rightSlot .drop strong {
+  color: #0b826e
+}
+
+.drop:hover:not(:disabled),
+.drop.active,
+#rightSlot .drop:hover {
+  background: #f0efff;
+  border-color: var(--violet)
+}
+
+.drop .art {
+  width: 83px;
+  height: 64px;
+  margin: 0 0 4px
+}
+
+#swap {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 3px 12px #3b428a15;
+  border: 1px solid var(--line);
+  position: absolute;
+  left: 50%;
+  top: 111px;
+  transform: translate(-50%, -50%);
+  color: #716c9b
+}
+
+.labels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 550;
+  min-width: 0
+}
+
+input:not([type=checkbox]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  height: 39px;
+  font-weight: 450;
+  font-size: 14px;
+  padding: 7px 10px;
+  border: 1px solid #dce0ec;
+  border-radius: 9px;
+  outline-offset: 0;
+  background: #fff;
+  margin-top: 6px;
+  min-width: 0;
+  color: var(--ink)
+}
+
+select {
+  overflow: hidden;
+  text-overflow: ellipsis
+}
+
+select:disabled {
+  color: #848ba1;
+  background: #f8f9fc;
+  opacity: 1
+}
+
+.lower {
+  border-top: 1px solid #eceef6;
+  padding-top: 16px;
+  margin-top: 20px
+}
+
+.rules,
+.import {
+  display: flex;
+  flex-direction: column
+}
+
+.rules .sectionTitle {
+  margin-bottom: 17px
+}
+
+.inset {
+  display: block;
+  position: relative
+}
+
+.inset span {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 14px
+}
+
+.inset input:not([type=checkbox]) {
+  padding-right: 35px;
+  font-variant-numeric: tabular-nums
+}
+
+.rules .small {
+  margin: 6px 0 15px
+}
+
+.check {
+  gap: 8px;
+  font-weight: 450;
+  font-size: 13px;
+  cursor: pointer
+}
+
+.check input {
+  margin: 0;
+  accent-color: var(--violet);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0
+}
+
+.grow {
+  flex: 1
+}
+
+.big {
+  margin-top: 19px;
+  font-size: 15px;
+  min-height: 46px;
+  gap: 10px
+}
+
+.practice {
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+  border: 1px solid #e2dfff;
+  padding: 11px 26px 11px 18px;
+  background: linear-gradient(100deg, #eeebff, #f3f2ff 58%, #eeecff);
+  gap: 19px;
+  border-radius: 17px
+}
+
+.practice .art {
+  width: 100px;
+  height: 80px;
+  flex: none
+}
+
+.practice h2 {
+  font-size: 16px
+}
+
+.practice p {
+  margin-top: 5px;
+  font-size: 13px
+}
+
+.practice button {
+  margin-left: auto;
+  color: var(--violet);
+  border-color: #d4cdfa;
+  white-space: nowrap
+}
+
+footer.wrap {
+  margin: 29px auto 24px;
+  color: #777f97;
+  font-size: 12.5px
+}
+
+footer>div {
+  gap: 18px
+}
+
+footer svg:not(.art) {
+  width: 15px;
+  height: 15px
+}
+
+.ready {
+  display: block;
+  text-align: left;
+  padding: 15px;
+  border: 1px solid var(--line);
+  background: #fafbfe;
+  border-radius: 13px;
+  min-height: 148px;
+  overflow: hidden
+}
+
+.ready .filename {
+  display: flex;
+  gap: 8px;
+  align-items: center
+}
+
+.filename b {
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap
+}
+
+.filename button {
+  margin-left: auto
+}
+
+.ready p {
+  margin: 4px 0
+}
+
+table {
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+  width: 100%;
+  font-variant-numeric: tabular-nums
+}
+
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #ebedf5;
+  text-align: right;
+  white-space: nowrap
+}
+
+th {
+  background: #f6f7fc;
+  color: #676f89;
+  font-weight: 540
+}
+
+th:first-child,
+td:first-child {
+  text-align: left
+}
+
+.ready table {
+  font-size: 12px;
+  table-layout: fixed
+}
+
+.ready th,
+.ready td {
+  padding: 3px 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left
+}
+
+.moreRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin-top: 10px
+}
+
+.moreRow label {
+  flex: 1
+}
+
+.moreRow button {
+  height: 39px
+}
+
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+  padding: 23px 27px
+}
+
+#metrics b {
+  display: block;
+  margin-top: 5px;
+  font-size: clamp(20px, 2vw, 26px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  overflow-wrap: anywhere
+}
+
+#metrics>div+div {
+  border-left: 1px solid var(--line);
+  padding-left: 24px
+}
+
+#metrics p {
+  grid-column: 1/-1;
+  border-top: 1px solid #eeeef6;
+  padding-top: 14px;
+  display: flex;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+  font-size: 13px
+}
+
+.danger {
+  color: var(--red)
+}
+
+.green {
+  color: var(--green)
+}
+
+.tools,
+.scroll {
+  margin-top: 16px
+}
+
+.tools {
+  gap: 12px;
+  flex-wrap: wrap
+}
+
+.tools select,
+.tools input:not([type=checkbox]) {
+  width: 200px;
+  margin: 0
+}
+
+.tools .small {
+  margin-left: auto
+}
+
+.scroll {
+  overflow: auto
+}
+
+.badge {
+  background: #fff0e8;
+  color: #ae492c;
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 4px 8px
+}
+
+.badge.ok {
+  color: #007157;
+  background: #d9f6ec
+}
+
+#details tbody tr:hover {
+  background: #fafafe
+}
+
+#pager {
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted)
+}
+
+#pager .outline {
+  padding: 6px 10px;
+  font-size: 13px;
+  min-height: 32px
+}
+
+#totalRows {
+  margin-right: auto
+}
+
+.utility {
+  display: grid;
+  gap: 20px
+}
+
+.mini {
+  min-height: 182px;
+  gap: 9px;
+  overflow-wrap: anywhere
+}
+
+.mini svg:not(.art) {
+  width: 32px;
+  height: 32px;
+  color: var(--violet)
+}
+
+.utility .actions label:not(.check) {
+  flex: 1;
+  min-width: 130px
+}
+
+textarea {
+  height: 272px;
+  resize: vertical
+}
+
+.utility #merged p {
+  margin: 0 0 14px
+}
+
+#pictures img {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: 210px;
+  background: #f5f6fa;
+  border-radius: 10px
+}
+
+#pictures p {
+  margin: 8px auto;
+  text-align: center
+}
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: inherit;
+  max-width: min(570px, 94vw);
+  padding: 25px;
+  width: 100%;
+  box-shadow: 0 15px 54px #14214925
+}
+
+dialog::backdrop {
+  background: #1f233f55;
+  backdrop-filter: blur(3px)
+}
+
+#dBody p {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.85
+}
+
+#dBody a {
+  color: var(--violet)
+}
+
+#dTitle {
+  overflow-wrap: anywhere
+}
+
+#close {
+  padding: 5px;
+  border-radius: 7px;
+  background: #f5f5fc
+}
+
+.status {
+  margin: 0 0 14px;
+  background: #eeebff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+  color: #4938ab;
+  display: flex;
+  align-items: center;
+  justify-content: space-between
+}
+
+#notice,
+#error {
+  position: fixed;
+  z-index: 2;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  border-radius: 11px;
+  background: #252843;
+  color: white;
+  padding: 13px 20px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 12px #25284320
+}
+
+#error {
+  background: #962f1e;
+  cursor: pointer
+}
+
+@media(max-width:1030px) {
+  .wrap {
+    width: calc(100% - 48px)
+  }
+
+  nav {
+    gap: 15px
+  }
+
+  .desk {
+    gap: 15px
+  }
+
+  .card {
+    padding: 20px
+  }
+
+  .brand {
+    font-size: 18px;
+    gap: 7px
+  }
+
+  .filepair {
+    gap: 18px
+  }
+
+  .small {
+    font-size: 12px
+  }
+
+  .drop {
+    font-size: 13px
+  }
+}
+
+@media(max-width:890px) {
+  .mast {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 13px
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    height: 52px;
+    justify-content: space-between;
+    gap: 5px
+  }
+
+  .desk {
+    grid-template-columns: 1fr
+  }
+
+  .intro {
+    margin: 26px 0 20px;
+    flex-wrap: wrap
+  }
+
+  .practice {
+    gap: 12px;
+    padding: 15px
+  }
+
+  .practice .art {
+    width: 75px
+  }
+
+  .rules .small {
+    margin-bottom: 12px
+  }
+
+  .rules .sectionTitle {
+    margin-bottom: 14px
+  }
+
+  .rules label:not(.check) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center
+  }
+
+  .rules input:not([type=checkbox]) {
+    margin: 0
+  }
+
+  footer.wrap {
+    flex-wrap: wrap
+  }
+
+  .rules .check {
+    margin-top: 8px
+  }
+
+  #metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  #metrics>div:nth-child(3) {
+    border: 0;
+    padding: 0
+  }
+
+  .tools .small {
+    margin-left: 0
+  }
+}
+
+@media(max-width:620px) {
+  .wrap {
+    width: calc(100% - 32px)
+  }
+
+  .brand {
+    font-size: 17px
+  }
+
+  .brand img {
+    width: 31px;
+    height: 31px
+  }
+
+  .brand small {
+    font-size: 10px;
+    padding: 2px 5px
+  }
+
+  #privacy {
+    font-size: 12px
+  }
+
+  .intro {
+    margin: 22px 0 16px;
+    gap: 14px
+  }
+
+  .intro p {
+    font-size: 13px
+  }
+
+  h1 {
+    font-size: 25px;
+    margin-bottom: 6px
+  }
+
+  nav button {
+    font-size: 13px
+  }
+
+  nav svg:not(.art) {
+    display: none
+  }
+
+  .actions {
+    gap: 9px
+  }
+
+  .outline,
+  .primary {
+    font-size: 13px;
+    padding: 8px 12px;
+    min-height: 36px
+  }
+
+  .big {
+    min-height: 44px;
+    font-size: 15px
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 15px
+  }
+
+  .sectionTitle {
+    margin-bottom: 16px;
+    flex-wrap: wrap
+  }
+
+  .filepair {
+    grid-template-columns: 1fr;
+    gap: 21px
+  }
+
+  .side {
+    margin-bottom: 9px
+  }
+
+  .drop {
+    min-height: 105px;
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 67px auto;
+    align-content: center;
+    text-align: left;
+    gap: 3px 8px
+  }
+
+  .drop .art {
+    grid-row: 1/3;
+    width: 65px;
+    height: 56px;
+    margin: 0
+  }
+
+  .drop .prompt {
+    align-self: end
+  }
+
+  .drop .small {
+    align-self: start
+  }
+
+  .drop.mini {
+    display: flex;
+    min-height: 130px;
+    text-align: center
+  }
+
+  .labels {
+    margin-top: 10px
+  }
+
+  .lower {
+    flex-wrap: wrap;
+    margin-top: 15px;
+    padding-top: 12px
+  }
+
+  .lower .small {
+    font-size: 11px
+  }
+
+  .filepair>div:first-child {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #ebedf3
+  }
+
+  #swap {
+    left: auto;
+    top: 15px;
+    right: 0;
+    transform: translateY(-50%) rotate(90deg);
+    width: 29px;
+    height: 29px
+  }
+
+  #swap svg {
+    width: 15px
+  }
+
+  .practice {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    gap: 12px 8px
+  }
+
+  .practice .art {
+    width: 63px;
+    height: 65px
+  }
+
+  .practice h2 {
+    font-size: 14px
+  }
+
+  .practice p {
+    font-size: 12px
+  }
+
+  .practice button {
+    grid-column: 1/-1;
+    width: 100%
+  }
+
+  #metrics {
+    padding: 16px;
+    gap: 14px
+  }
+
+  #metrics>div+div {
+    padding-left: 13px
+  }
+
+  .tools select,
+  .tools input:not([type=checkbox]) {
+    width: 100%
+  }
+
+  #pager {
+    gap: 7px;
+    font-size: 12px
+  }
+
+  footer.wrap {
+    margin: 22px auto;
+    gap: 12px;
+    font-size: 12px
+  }
+
+  footer>div {
+    gap: 16px
+  }
+
+  .report .actions {
+    gap: 12px;
+    flex-wrap: wrap
+  }
+
+  dialog {
+    padding: 18px
+  }
+
+  #dBody th,
+  #dBody td {
+    padding: 9px 10px
+  }
+}
+
+#sources {
+  overflow-wrap: anywhere
+}
+
+.intro>div:first-child {
+  min-width: 0
+}
+
+.filename b {
+  overflow-wrap: anywhere
+}
+
+#swap:disabled {
+  opacity: 1;
+  color: #989db6
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 6.8"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5Z"/><path d="m8.5 11.8 2.2 2.2 4.7-4.8"/></symbol>
+<symbol id="i-arrows" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></symbol>
+<symbol id="i-merge" viewBox="0 0 24 24"><path d="M9 21H6a2 2 0 0 1-2-2V9m4 5V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2ZM11 8h6M11 11h4"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><path d="M4 8V5h16v3M12 5v14M8 19h8"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L6 20"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M10 7.5v9l6.7-4.5Z"/></symbol>
+<symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h12m4 0h2M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 2.7v.1"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+<header><div class="wrap mast">
+<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzhBN0JGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzREM0FEQiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPgo8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTEgMTJoMjdsLTcgN0gxOHYxMmwtNyA3eiIvPjxwYXRoIGZpbGw9IiNkNGNjZmYiIGQ9Ik0yMSAyMmgxNkwyMSAzOHoiLz48L3N2Zz4K" width="36" height="36" alt="">方寸办公<small>网页版</small></div>
+<nav aria-label="本地工具">
+<button data-view="ledger" aria-pressed="true"><svg aria-hidden="true"><use href="#i-arrows"/></svg> 两表对账</button>
+<button data-view="merge" aria-pressed="false"><svg aria-hidden="true"><use href="#i-merge"/></svg> 合并去重</button>
+<button data-view="text" aria-pressed="false"><svg aria-hidden="true"><use href="#i-type"/></svg> 文本清洗</button>
+<button data-view="image" aria-pressed="false"><svg aria-hidden="true"><use href="#i-photo"/></svg> 图片压缩</button>
+</nav>
+<button id="privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg> 仅本机处理</button>
+</div></header>
+<main class="wrap">
+<noscript>方寸需要 JavaScript，请在现代浏览器中打开此 HTML 文件。</noscript>
+<section id="ledger">
+<div id="setup">
+<div class="intro"><div><h1>两表对账</h1><p>按订单号汇总两张表，找出缺单、金额和笔数差异。</p></div>
+<div class="actions">
+<input id="flow" type="file" hidden accept=".json">
+<button id="importFlow" class="outline"><svg aria-hidden="true"><use href="#i-in"/></svg> 导入流程</button>
+<button id="exportFlow" class="outline" disabled><svg aria-hidden="true"><use href="#i-out"/></svg> 导出流程</button>
+</div></div>
+<div id="flowStatus" class="status" hidden></div>
+<div class="desk">
+<section class="card import">
+<div class="sectionTitle"><h2><svg aria-hidden="true"><use href="#i-table"/></svg> 账单文件</h2><button id="reset" class="link" hidden>清空重选</button><span class="small" id="accept">CSV、TSV、XLSX</span></div>
+<div class="filepair">
+<div id="leftSlot"></div><div id="rightSlot"></div>
+<button id="swap" title="交换左右两表" aria-label="交换左右两表"><svg aria-hidden="true"><use href="#i-arrows"/></svg></button>
+</div>
+<div class="lower"><button class="link" id="moreKey" disabled><svg aria-hidden="true"><use href="#i-plus"/></svg> 添加匹配列</button><span id="columnsHelp" class="small">选择文件后可调整列名</span></div>
+</section>
+<section class="card rules">
+<div class="sectionTitle"><h2><svg aria-hidden="true"><use href="#i-tune"/></svg> 核对规则</h2><button class="link" id="help"><svg aria-hidden="true"><use href="#i-help"/></svg> 口径说明</button></div>
+<label>左表手续费率<span class="inset"><input id="rate" inputmode="decimal" value="0" maxlength="14" aria-label="左表手续费率"><span>%</span></span></label>
+<div class="small">逐笔四舍五入到分，退款同比例退费。</div>
+<label>金额容差<span class="inset"><input id="tol" inputmode="decimal" value="0.00" maxlength="32" aria-label="金额容差"><span>元</span></span></label>
+<div class="small">每组差额绝对值不超过此数即视为金额相符。</div>
+<label class="check"><input id="trace" type="checkbox" checked>附异常定位表，保留原始行号</label>
+<div class="grow"></div>
+<button class="primary big" id="run" disabled>开始对账 <svg aria-hidden="true"><use href="#i-next"/></svg></button>
+</section>
+</div>
+<div class="practice">
+<svg viewBox="0 0 126 95" class="art" aria-hidden="true">
+<defs><linearGradient id="folderBook" x1=".2" y1="0" x2=".7" y2="1"><stop stop-color="#ac9aff"/><stop offset="1" stop-color="#6653e7"/></linearGradient></defs>
+<ellipse fill="#dfdbfa" cx="60" cy="84" rx="42" ry="6"/>
+<path fill="#7261dc" d="M25 78 14 36q-1-6 4-7l21-5q5-1 9 3l5 3 36-6q5-1 6 4l8 40Z"/>
+<g transform="rotate(8 73 35)"><rect fill="#fff" stroke="#dedafc" x="39" y="9" width="51" height="57" rx="5"/>
+<path stroke="#bbb0f7" stroke-width="4" stroke-linecap="round" d="M49 21h21m-21 9h32m-32 9h26"/></g>
+<path fill="url(#folderBook)" d="M22 47q0-6 6-6l31-1 6-5q3-3 8-3l28-1q6 0 5 6L99 74q-1 6-7 6l-61 3q-6 0-6-6Z"/>
+<circle cx="91" cy="66" r="17" fill="#fff"/><circle cx="91" cy="66" r="14" fill="#20b799"/><path stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" d="m84 66 5 5 9-10"/>
+<path fill="#faad47" d="m19 8 2.5 6.5L28 17l-6.5 2.5L19 26l-2.5-6.5L10 17l6.5-2.5Z"/><path fill="#8c75ee" d="m108 7 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+</svg>
+<div><h2>两张表总额相同，订单都对得上吗？</h2><p>用 8 组模拟订单练习，看看哪几笔差异被总额抵消了。</p></div>
+<button id="demo" class="outline"><svg aria-hidden="true"><use href="#i-play"/></svg> 载入练习样例</button>
+</div>
+</div>
+<div id="result" hidden>
+<div class="intro"><div><h1>对账结果</h1><p id="sources"></p></div><div class="actions"><button id="back" class="outline">返回调整</button><button id="book" class="primary"><svg aria-hidden="true"><use href="#i-out"/></svg> 下载完整 Excel</button></div></div>
+<div id="metrics" class="card"></div>
+<div class="card report">
+<div class="sectionTitle"><h2>订单明细</h2><div class="actions"><button id="traceCSV" class="link"><svg aria-hidden="true"><use href="#i-out"/></svg> 异常定位 CSV</button><button id="diffCSV" class="outline"><svg aria-hidden="true"><use href="#i-out"/></svg> 差异 CSV</button></div></div>
+<div class="tools"><select id="filter" aria-label="按核对结果筛选"></select><input id="query" type="search" placeholder="搜索匹配值" aria-label="搜索匹配值"><span class="small">点开原始行号，核实每一笔</span></div>
+<div class="scroll"><table id="details"></table></div>
+<div id="pager"><span id="totalRows"></span><button id="prev" class="outline">上一页</button><span id="page"></span><button id="next" class="outline">下一页</button></div>
+</div>
+</div>
+</section>
+<section id="merge" hidden>
+<div class="intro"><div><h1>合并去重</h1><p>按表头对齐各表，补齐缺列，保留原始顺序。每本 Excel 使用第一张工作表。</p></div></div>
+<div class="card utility"><h2><svg aria-hidden="true"><use href="#i-merge"/></svg> 选择一张或多张表格</h2>
+<input type="file" id="mergeFiles" hidden accept=".csv,.tsv,.xlsx" multiple>
+<button class="drop mini" id="mergeDrop"><svg aria-hidden="true"><use href="#i-in"/></svg> 点击选择或拖入表格<span class="small">CSV、TSV、XLSX，最多 20 个文件，共 30 MB</span></button>
+<label class="check"><input type="checkbox" id="distinct" checked>删除整行完全相同的重复记录，保留首次出现的行</label>
+<label class="check"><input type="checkbox" id="source" checked>追加来源文件名，去重时忽略此列</label>
+<div class="actions"><button id="mergeGo" class="primary">整理表格 <svg aria-hidden="true"><use href="#i-next"/></svg></button><button class="outline" id="mergeClear">清空</button></div>
+<div id="merged" hidden><p></p><div class="actions"><button id="mergeBook" class="outline"><svg aria-hidden="true"><use href="#i-out"/></svg> 下载 Excel</button><button id="mergeCSV" class="outline"><svg aria-hidden="true"><use href="#i-out"/></svg> 下载 CSV</button></div></div>
+</div></section>
+<section id="text" hidden>
+<div class="intro"><div><h1>文本清洗</h1><p>批量整理名单或编号，每行一项。处理结果会随输入更新。</p></div><button class="outline" id="textSample"><svg aria-hidden="true"><use href="#i-play"/></svg> 填入样例</button></div>
+<div class="card utility"><div class="actions">
+<label class="check"><input type="checkbox" id="trim" checked>去首尾空格</label>
+<label class="check"><input type="checkbox" id="blank" checked>删除空行</label>
+<label class="check"><input type="checkbox" id="unique" checked>逐行去重</label>
+<label class="check"><input type="checkbox" id="sort">按文字排序</label></div>
+<div class="filepair"><label>原文<textarea id="raw" maxlength="1000000" placeholder="粘贴要清洗的文字…" spellcheck="false"></textarea></label><label>清洗结果<textarea readonly id="clean" spellcheck="false"></textarea></label></div>
+<div class="actions"><button class="primary" id="txtDown"><svg aria-hidden="true"><use href="#i-out"/></svg> 下载 TXT</button><button class="outline" id="txtCopy">复制结果</button><button class="link" id="txtClear">清空</button><span id="textStats" class="small"></span></div>
+</div></section>
+<section id="image" hidden>
+<div class="intro"><div><h1>图片压缩</h1><p>按比例缩小长边，转换图片格式。使用静态图片，导出时移除原始照片的定位信息。</p></div></div>
+<div class="card utility"><input id="photo" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<button class="drop mini" id="photoDrop"><svg aria-hidden="true"><use href="#i-photo"/></svg> 点击选择或拖入一张图片<span class="small">JPG、PNG、WebP，最大 15 MB 和 2400 万像素</span></button>
+<div class="filepair" id="pictures" hidden><div><img id="before" alt="原图"><p id="original"></p></div><div><img id="after" alt="处理结果"><p id="compressed"></p></div></div>
+<div class="actions"><label>最长边（像素）<input type="number" id="limit" min="32" max="6000" value="1600"></label><label>输出格式<select id="format"><option value="jpeg">JPEG（白色背景）</option><option value="webp">WebP</option><option value="png">PNG</option></select></label>
+<label>质量（%）<input type="number" id="quality" min="1" max="100" value="82"></label></div>
+<div class="actions"><button class="primary" id="resize">生成预览</button><button class="outline" id="picSave" disabled><svg aria-hidden="true"><use href="#i-out"/></svg> 下载图片</button><button class="link" id="picClear">清空</button></div>
+</div></section>
+<div id="error" role="alert" hidden></div>
+</main>
+<footer class="wrap"><span>方寸办公 2.0.0 · 文件在浏览器内处理，刷新即可清空</span><div><a id="offline" download="方寸办公.html"><svg aria-hidden="true"><use href="#i-out"/></svg> 保存离线版</a><button id="desktop">Linux 桌面版 <svg aria-hidden="true"><use href="#i-next"/></svg></button></div></footer>
+<dialog><div class="sectionTitle"><h2 id="dTitle"></h2><button aria-label="关闭" id="close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><div id="dBody"></div></dialog>
+<div role="status" id="notice" hidden></div>
+<script>const samples=["订单号,客户,地区,金额,渠道\nA001,青柠书店,杭州,129.90,网店\nA002,拾光咖啡,上海,238.00,门店\nA003,云朵花房,杭州,186.50,网店\nA003,云朵花房,杭州,-20.00,退款\nA004,月亮文具,南京,59.00,门店\nA005,风筝书屋,上海,80.00,网店\nA006,山谷画室,杭州,120.00,门店\nA007,墨色印社,南京,32.80,网店\n", "订单号,客户,地区,金额,渠道\nA001,青柠书店,杭州,129.90,网店\nA002,拾光咖啡,上海,228.00,门店\nA003,云朵花房,杭州,166.50,网店\nA004,月亮文具,南京,59.00,门店\nA005,风筝书屋,上海,80.00,网店\nA007,墨色印社,南京,32.80,网店\nA008,白鹭工坊,苏州,130.00,门店\n"];
+const desktopURL="";
+// Currency values are signed BigInt cents throughout. Counts are ordinary integers.
+const Ledger = (() => {
+  'use strict';
+  const statuses = ['仅左表', '仅右表', '金额不符', '笔数不符', '金额和笔数不符', '一致'];
+  const fail = msg => {
+    throw new Error(msg);
+  };
+  const clean = value => String(value ?? '').trim();
+  const magnitude = n => n < 0n ? -n : n;
+  const plain = n => typeof n === 'bigint' ?
+    (n < 0n ? '-' : '') + String(magnitude(n) / 100n) + '.' + String(magnitude(n) % 100n).padStart(2,
+    '0') :
+    String(n ?? '');
+  const normalized = s => clean(s).replace(/[０-９，．＋－（）％＄]/g, c => String.fromCharCode(c.charCodeAt(0) -
+      65248))
+    .replace(/−/g, '-').replace(/￥/g, '¥').replace(/[\u00a0\u202f\u3000]/g, ' ');
+
+  function money(value, where = '金额') {
+    let s = normalized(value);
+    const wrapped = s.startsWith('(') && s.endsWith(')');
+    if (wrapped) s = s.slice(1, -1).trim();
+    const m = s.length <= 128 &&
+      /^([+-]?) *(?:(?:人民币|CNY|RMB|USD|EUR|HKD) *)?(?:(?:HK\$|[¥$€£]) *)?([+-]?) *((?:\d{1,3}(?:,\d{3})+|\d{1,3}(?: \d{3})+|\d+)(?:\.\d*)?|\.\d+)(?:[eE]([+-]?\d+))? *(?:元|圆|人民币|美元|CNY|RMB|USD|EUR|HKD)?(-?)$/i
+      .exec(s);
+    if (!m || Number(wrapped) + m[1].length + m[2].length + m[5].length > 1) {
+      fail(where + '的「' + (clean(value).slice(0, 32) || '空白') + '」不是有效金额。');
+    }
+    const [integer, fraction = ''] = m[3].replace(/[, ]/g, '').split('.');
+    const power = 2 + Number(m[4] || 0) - fraction.length;
+    if (Math.abs(power) > 128) fail(where + '超出支持范围。');
+    const digits = BigInt(integer + fraction),
+      scale = 10n ** BigInt(Math.abs(power));
+    if (power < 0 && digits % scale !== 0n) fail(where + '包含不足一分的金额，请先确认舍入规则。');
+    const result = power < 0 ? digits / scale : digits * scale;
+    if (result >= 10n ** 27n) fail(where + '超出支持范围。');
+    return wrapped || m[1] + m[2] + m[5] === '-' ? -result : result;
+  }
+
+  function percent(value) {
+    const s = (normalized(value) || '0').replace(/%$/, '').trim();
+    if (!/^(?:\d{1,3}(?:\.\d{1,6})?|\.\d{1,6})$/.test(s) || Number(s) > 100)
+      fail('手续费率应在 0% 到 100% 之间，最多 6 位小数。');
+    const [a, b = ''] = s.split('.');
+    return BigInt(a + b.padEnd(6, '0'));
+  }
+  const fee = (cents, rate) => (cents < 0n ? -1n : 1n) * ((magnitude(cents) * rate + 50000000n) /
+    100000000n);
+
+  function decode(bytes) {
+    const [a, b] = bytes;
+    const enc = a === 255 && b === 254 ? 'utf-16le' : a === 254 && b === 255 ? 'utf-16be' : 'utf-8';
+    const read = label => new TextDecoder(label, {
+      fatal: true
+    }).decode(bytes);
+    try {
+      return read(enc);
+    } catch {
+      try {
+        if (enc === 'utf-8') return read('gb18030');
+      } catch {}
+      fail('文件编码无法识别，请另存为 UTF-8。');
+    }
+  }
+  // Follow one-based logical document rows, including skipped blank rows.
+  function table(name, sheet = 'CSV') {
+    const header = [],
+      rows = [];
+
+    function add(fields, no) {
+      if (no > 100001 || fields.length > 256 || (rows.length + 1) * header.length > 600000)
+        fail(name + '过大。单表最多 10 万行、256 列和 60 万个单元格。');
+      if (!fields.some(clean)) return;
+      if (fields.some(v => v.length > 32767 || /[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/.test(v)))
+        fail(name + ' 第 ' + no + ' 行存在异常字符，或单元格超过 32767 字符。');
+      if (!header.length) {
+        header.push(...fields.map(clean));
+        while (!header.at(-1)) header.pop();
+        if (header.includes('') || new Set(header).size !== header.length) fail(name + ' 表头有空白或重复的列名。');
+      } else {
+        if (fields.slice(header.length).some(clean)) fail(name + ' 第 ' + no + ' 行列数超过表头。');
+        rows.push({
+          no,
+          cells: header.map((_, i) => fields[i] ?? '')
+        });
+      }
+    }
+
+    function finish() {
+      if (!header.length || !rows.length) fail(name + ' 需要表头和至少一行数据。');
+      return {
+        name,
+        sheet,
+        header,
+        rows
+      };
+    }
+    return {
+      add,
+      finish
+    };
+  }
+
+  function parseCSV(text, name = '表格.csv') {
+    text = text.replace(/^\uFEFF/, '');
+    const t = table(name),
+      counts = new Map([
+        [',', 0],
+        ['\t', 0],
+        [';', 0]
+      ]);
+    let quoted = false,
+      started = false;
+    for (const ch of text) {
+      if (ch === '"') quoted = !quoted;
+      if (!quoted && /[\r\n]/.test(ch) && started) break;
+      if (!quoted && counts.has(ch)) counts.set(ch, counts.get(ch) + 1);
+      if (ch.trim()) started = true;
+    }
+    const sep = [...counts].sort((a, b) => b[1] - a[1])[0][0];
+    let fields = [],
+      field = '',
+      no = 1,
+      closed = false;
+    quoted = false;
+    for (let i = 0; i <= text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c === '"') {
+          if (text[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            quoted = false;
+            closed = true;
+          }
+        } else if (c === undefined) fail(name + ' 第 ' + no + ' 行的双引号未闭合。');
+        else field += c;
+      } else if (c === sep || c === '\r' || c === '\n' || c === undefined) {
+        fields.push(field);
+        if (fields.length > 256) fail(name + ' 超过 256 列。');
+        field = '';
+        closed = false;
+        if (c !== sep) {
+          if (fields.length > 1 || fields[0]) t.add(fields, no);
+          fields = [];
+          no++;
+          if (c === '\r' && text[i + 1] === '\n') i++;
+        }
+      } else if (closed) fail(name + ' 第 ' + no + ' 行引号后有多余字符。');
+      else if (c === '"' && !field) quoted = true;
+      else field += c;
+      if (field.length > 32767) fail(name + ' 第 ' + no + ' 行的单元格过长。');
+    }
+    return t.finish();
+  }
+
+  function csv(rows) {
+    function cell(value) {
+      let s = plain(value);
+      if (typeof value === 'string' && (/^[\s\u0000-\u001f\u200b-\u200f]*[=+\-@＝＋－＠]/u.test(s) ||
+          /^[\t\r\n]/.test(s))) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return '\uFEFF' + rows.map(r => r.map(cell).join(',')).join('\r\n') + '\r\n';
+  }
+
+  function extra(header, ...fields) {
+    const h = [...header];
+    for (const f of fields) {
+      let i = 2,
+        name = f;
+      while (h.includes(name)) name = f + '_' + i++;
+      h.push(name);
+    }
+    return h;
+  }
+
+  function keys(t, value) {
+    if (Array.isArray(value)) return value;
+    const v = clean(value);
+    return !v ? [t.header[0]] : t.header.includes(v) ? [v] : v.split(/[,，\n]/).map(clean).filter(Boolean);
+  }
+
+  function column(t, k) {
+    const i = t.header.indexOf(k);
+    if (i < 0) fail(t.name + ' 找不到「' + k + '」列，请核对列名。');
+    return i;
+  }
+  const defaults = {
+    left_key: '',
+    right_key: '',
+    left_amount: '',
+    right_amount: '',
+    fee_rate: '0',
+    tolerance: '0',
+    trace: false,
+    sheet: '',
+    right_sheet: ''
+  };
+
+  function flow(raw) {
+    const step = raw?.steps?.[0];
+    if (raw?.steps?.length !== 1 || step?.id !== 'sheet_reconcile' || typeof step.options !== 'object' ||
+      !step.options)
+      fail('请导入仅含一步「两表对账」的方寸工作流 JSON。');
+    const o = {
+      ...defaults
+    };
+    for (const [k, v] of Object.entries(step.options)) {
+      if (!Object.hasOwn(o, k) || typeof v !== typeof o[k] || (typeof v === 'string' && v.length > 8192))
+        fail('不支持的工作流参数「' + k + '」。');
+      o[k] = v;
+    }
+    percent(o.fee_rate);
+    if (money(o.tolerance || '0') < 0n) fail('金额容差不能为负。');
+    return o;
+  }
+
+  function reconcile(left, right, options = {}) {
+    const o = {
+        ...defaults,
+        ...options
+      },
+      rate = percent(o.fee_rate),
+      tol = money(o.tolerance || '0', '金额容差');
+    const tables = [left, right],
+      ids = [keys(left, o.left_key), keys(right, o.right_key)];
+    const amounts = [clean(o.left_amount) || clean(o.right_amount), clean(o.right_amount) || clean(o
+      .left_amount)];
+    const monetary = !!amounts[0];
+    if (tol < 0n) fail('金额容差不能为负。');
+    if (rate && !monetary) fail('请指定金额列，或将手续费率设为 0。');
+    if (!ids[0].length || ids[0].length !== ids[1].length || ids.some(arr => new Set(arr).size !== arr
+        .length))
+      fail('两边匹配列数量须相同，每边不能有重复列。');
+    const map = new Map();
+    tables.forEach((t, side) => {
+      const cols = ids[side].map(k => column(t, k)),
+        amount = monetary ? column(t, amounts[side]) : -1;
+      for (const {
+          cells,
+          no
+        }
+        of t.rows) {
+        const key = cols.map(i => clean(cells[i])),
+          packed = JSON.stringify(key);
+        if (key.includes('')) fail(t.name + ' 第 ' + no + ' 行的匹配值为空。');
+        const value = monetary ? money(cells[amount], t.name + ' 第 ' + no + ' 行「' + amounts[side] +
+          '」') : 0n;
+        const charge = side === 0 ? fee(value, rate) : 0n;
+        let g = map.get(packed);
+        if (!g) {
+          g = {
+            key,
+            n: [0, 0],
+            sum: [0n, 0n],
+            fee: 0n,
+            refs: []
+          };
+          map.set(packed, g);
+        }
+        g.n[side]++;
+        g.sum[side] += value;
+        g.fee += charge;
+        g.refs.push({
+          side,
+          no,
+          value,
+          charge
+        });
+      }
+    });
+    const groups = [...map.values()],
+      diff = [],
+      counts = Object.fromEntries(statuses.map(k => [k, 0]));
+    let header = extra(ids[0], '核对结果', '左表笔数', '右表笔数');
+    let locate = extra(ids[0], '核对结果', '来源', '文件名', '工作表', '原始行号');
+    if (monetary) {
+      header = extra(header, '左表金额', '右表金额', '差额（左减右）');
+      locate = extra(locate, '原始金额');
+    }
+    if (rate) {
+      header = extra(header, '左表手续费', '左表扣费后', '差额（扣费后减右）');
+      locate = extra(locate, '左表手续费', '左表扣费后');
+    }
+    const all = [header],
+      differences = [header],
+      trace = [locate];
+    let gross = 0n,
+      settled = 0n,
+      fees = 0n;
+    for (const g of groups) {
+      const [a, b] = g.n, [l, r] = g.sum;
+      gross += l;
+      settled += r;
+      fees += g.fee;
+      g.net = l - g.fee;
+      g.delta = g.net - r;
+      g.status = !a ? '仅右表' : !b ? '仅左表' : magnitude(g.delta) > tol ? (a === b ? '金额不符' : '金额和笔数不符') : (
+        a === b ? '一致' : '笔数不符');
+      counts[g.status]++;
+      const row = [...g.key, g.status, a, b];
+      if (monetary) row.push(l, r, l - r);
+      if (rate) row.push(g.fee, g.net, g.delta);
+      all.push(row);
+      if (g.status !== '一致') {
+        diff.push(g);
+        differences.push(row);
+      }
+    }
+    if (o.trace) {
+      for (const g of [...diff].sort((a, b) => compare(a.key, b.key))) {
+        for (const ref of g.refs) {
+          const {
+            side,
+            no,
+            value,
+            charge
+          } = ref, t = tables[side];
+          const row = [...g.key, g.status, side ? '右表' : '左表', t.name, t.sheet, no];
+          if (monetary) row.push(value);
+          if (rate) row.push(...(side ? [null, null] : [charge, value - charge]));
+          trace.push(row);
+        }
+      }
+    }
+    const overview = [
+      ['项目', '结果'],
+      ['左表', left.name],
+      ['右表', right.name],
+      ['左表笔数', left.rows.length],
+      ['右表笔数', right.rows.length],
+      ['匹配值总组数', groups.length],
+      ['一致组数', counts['一致']],
+      ['差异组数', diff.length]
+    ];
+    if (monetary) overview.push(['左表金额合计', gross], ['右表金额合计', settled], ['总差额（左减右）', gross - settled], [
+      '允许的金额差', tol
+    ]);
+    if (rate) overview.push(['左表费率', String(Number(rate) / 1e6) + '%'], ['左表手续费合计', fees], ['左表扣费后合计',
+      gross - fees
+    ], ['总差额（扣费后减右）', gross - fees - settled]);
+    for (const label of statuses.slice(0, -1)) overview.push([label + '组数', counts[label]]);
+    const sheets = {
+      '差异明细': differences,
+      '全部明细': all,
+      '对账概览': overview
+    };
+    if (o.trace) sheets['异常定位'] = trace;
+    return {
+      groups,
+      diff,
+      counts,
+      gross,
+      settled,
+      fees,
+      delta: gross - fees - settled,
+      monetary,
+      rate,
+      tol,
+      sheets
+    };
+  }
+
+  function compare(a, b) {
+    for (let i = 0; i < a.length; i++)
+      if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1;
+    return 0;
+  }
+
+  function merge(tables, dedupe, source) {
+    const header = [...new Set(tables.flatMap(t => t.header))];
+    if (header.length > 256) fail('合并后超出 256 列。');
+    if (header.length * tables.reduce((a, t) => a + t.rows.length, 0) > 900000) fail('合并后超出 90 万个单元格。');
+    const rows = [source ? extra(header, '来源文件') : header],
+      seen = new Set();
+    let removed = 0;
+    for (const t of tables) {
+      const ids = header.map(k => t.header.indexOf(k));
+      for (const r of t.rows) {
+        const line = ids.map(i => r.cells[i] ?? '');
+        if (dedupe) {
+          const key = JSON.stringify(line);
+          if (seen.has(key)) {
+            removed++;
+            continue;
+          }
+          seen.add(key);
+        }
+        if (source) line.push(t.name);
+        rows.push(line);
+      }
+    }
+    return {
+      rows,
+      removed
+    };
+  }
+  return {
+    plain,
+    decode,
+    money,
+    percent,
+    fee,
+    keys,
+    flow,
+    table,
+    parseCSV,
+    csv,
+    merge,
+    reconcile,
+    statuses
+  };
+})();
+if (typeof module !== 'undefined') module.exports = Ledger;
+
+// A bounded subset of Office Open XML. No macros, external relationships or formula evaluation.
+const Workbook = (() => {
+  'use strict';
+  const utf8 = new TextEncoder();
+  const decode = bytes => new TextDecoder('utf-8', {
+    fatal: true
+  }).decode(bytes);
+  const check = (condition, msg = '工作簿结构异常，请另存为标准 XLSX 或 CSV。') => {
+    if (!condition) throw new Error(msg);
+  };
+  const crcTable = Uint32Array.from({
+    length: 256
+  }, (_, n) => {
+    for (let i = 0; i < 8; i++) n = (n & 1) ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
+    return n;
+  });
+
+  function crc(bytes) {
+    let n = -1;
+    for (const b of bytes) n = crcTable[(n ^ b) & 255] ^ (n >>> 8);
+    return (n ^ -1) >>> 0;
+  }
+
+  function zip(entries) {
+    const head = [],
+      index = [];
+    let offset = 0,
+      length = 0;
+    for (const [path, content] of Object.entries(entries)) {
+      const name = utf8.encode(path),
+        bytes = utf8.encode(content),
+        sum = crc(bytes);
+      const local = new DataView(new ArrayBuffer(30)),
+        record = new DataView(new ArrayBuffer(46));
+      for (const [view, n] of [
+          [local, 0],
+          [record, 6]
+        ]) {
+        view.setUint32(0, n ? 0x02014b50 : 0x04034b50, true);
+        if (n) view.setUint16(4, 20, true);
+        view.setUint16(4 + (n ? 2 : 0), 20, true);
+        const p = n ? 2 : 0;
+        view.setUint16(12 + p, 33, true);
+        view.setUint32(14 + p, sum, true);
+        view.setUint32(18 + p, bytes.length, true);
+        view.setUint32(22 + p, bytes.length, true);
+        view.setUint16(26 + p, name.length, true);
+      }
+      record.setUint32(42, offset, true);
+      head.push(local, name, bytes);
+      index.push(record, name);
+      offset += 30 + name.length + bytes.length;
+      length += 46 + name.length;
+      check(offset <= 110000000, '导出文件过大，请减少数据或下载 CSV。');
+    }
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, index.length / 2, true);
+    end.setUint16(10, index.length / 2, true);
+    end.setUint32(12, length, true);
+    end.setUint32(16, offset, true);
+    return new Blob([...head, ...index, end], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    });
+  }
+
+  function directory(bytes) {
+    const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength),
+      u = i => v.getUint16(i, true),
+      w = i => v.getUint32(i, true);
+    let tail = bytes.length - 22;
+    while (tail >= Math.max(0, bytes.length - 65557) && w(tail) !== 0x06054b50) tail--;
+    check(tail >= 0 && w(tail) === 0x06054b50 && u(tail + 10) <= 1500);
+    let p = w(tail + 16),
+      total = 0;
+    const index = new Map();
+    for (let i = 0; i < u(tail + 10); i++) {
+      check(w(p) === 0x02014b50 && !(u(p + 8) & 1), '无法打开加密或损坏的 Excel。');
+      const name = decode(bytes.slice(p + 46, p + 46 + u(p + 28)));
+      check(!index.has(name));
+      const size = w(p + 24);
+      total += size;
+      check(total <= 40000000, 'Excel 解压后超过 40 MB，请拆分。');
+      index.set(name, {
+        size,
+        offset: w(p + 42),
+        compressed: w(p + 20),
+        mode: u(p + 10),
+        checksum: w(p + 16)
+      });
+      p += 46 + u(p + 28) + u(p + 30) + u(p + 32);
+    }
+    async function xml(path) {
+      check(index.has(path));
+      const {
+        size,
+        offset,
+        compressed,
+        mode,
+        checksum
+      } = index.get(path);
+      check(w(offset) === 0x04034b50 && [0, 8].includes(mode));
+      const start = offset + 30 + u(offset + 26) + u(offset + 28);
+      check(start + compressed <= bytes.length);
+      let content = bytes.subarray(start, start + compressed);
+      if (mode === 8) {
+        let decoder;
+        try {
+          decoder = new DecompressionStream('deflate-raw');
+        } catch {
+          check(false, '当前浏览器无法解压 XLSX，请升级或将表格另存为 CSV。');
+        }
+        const reader = new Blob([content]).stream().pipeThrough(decoder).getReader();
+        const out = new Uint8Array(size);
+        let pos = 0;
+        while (true) {
+          const {
+            done,
+            value
+          } = await reader.read();
+          if (done) break;
+          if (pos + value.length > size) {
+            await reader.cancel();
+            check(false);
+          }
+          out.set(value, pos);
+          pos += value.length;
+        }
+        check(pos === size);
+        content = out;
+      }
+      check(content.length === size && crc(content) === checksum);
+      const s = decode(content);
+      check(!/<!DOCTYPE|<!ENTITY/i.test(s), 'Excel 中有不支持的 XML 声明。');
+      const doc = new DOMParser().parseFromString(s, 'application/xml');
+      check(!doc.querySelector('parsererror'));
+      return doc;
+    }
+    return {
+      xml,
+      has: p => index.has(p)
+    };
+  }
+  const nodes = (node, tag) => Array.from(node.getElementsByTagNameNS('*', tag));
+  const text = node => nodes(node, 't').map(el => el.textContent).join('');
+  const base = 'http://schemas.openxmlformats.org/';
+  const rel = base + 'officeDocument/2006/relationships';
+  const main = base + 'spreadsheetml/2006/main';
+  const pkg = base + 'package/2006/relationships';
+  const pre = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  async function workbook(bytes, name) {
+    const {
+      xml,
+      has
+    } = directory(bytes);
+    const doc = await xml('xl/workbook.xml'),
+      refs = await xml('xl/_rels/workbook.xml.rels');
+    const sheets = new Map();
+    for (const sheet of nodes(doc, 'sheet')) {
+      const id = sheet.getAttributeNS(rel, 'id') || sheet.getAttribute('r:id');
+      const ref = nodes(refs, 'Relationship').find(el => el.getAttribute('Id') === id);
+      if (!ref || !ref.getAttribute('Type')?.endsWith('/worksheet')) continue;
+      const path = ref.getAttribute('Target').replace(/^\/xl\//, '');
+      check(!ref.hasAttribute('TargetMode') && /^worksheets\/[^/]+\.xml$/.test(path));
+      sheets.set(sheet.getAttribute('name'), 'xl/' + path);
+    }
+    check(sheets.size > 0);
+    const strings = has('xl/sharedStrings.xml') ? nodes(await xml('xl/sharedStrings.xml'), 'si').map(
+      text) : [];
+    const formats = [];
+    if (has('xl/styles.xml')) {
+      const styles = await xml('xl/styles.xml');
+      const fmt = new Map(nodes(styles, 'numFmt').map(n => [n.getAttribute('numFmtId'), n.getAttribute(
+        'formatCode')]));
+      const xf = nodes(styles, 'cellXfs')[0];
+      if (xf)
+        for (const el of nodes(xf, 'xf')) formats.push(fmt.get(el.getAttribute('numFmtId')) || '');
+    }
+    const names = Array.from(sheets.keys());
+    async function read(sheet = names[0]) {
+      check(sheets.has(sheet), '找不到工作表「' + sheet + '」。');
+      const root = await xml(sheets.get(sheet)),
+        table = Ledger.table(name, sheet);
+      let last = 0;
+      for (const row of nodes(root, 'row')) {
+        const no = Number(row.getAttribute('r') || last + 1),
+          fields = [];
+        check(no > last && Number.isInteger(no));
+        last = no;
+        for (const c of nodes(row, 'c')) {
+          const addr = c.getAttribute('r') || '';
+          const letters = /^([A-Z]{1,3})\d+$/.exec(addr)?.[1];
+          const i = letters ? [...letters].reduce((v, ch) => v * 26 + ch.charCodeAt(0) - 64, 0) - 1 :
+            fields.length;
+          check(i >= fields.length && i < 256, '工作表超过 256 列或单元格顺序异常。');
+          while (fields.length < i) fields.push('');
+          const type = c.getAttribute('t');
+          let value = nodes(c, 'v')[0]?.textContent ?? '';
+          check(!nodes(c, 'f').length || value !== '', addr + ' 的公式缺少结果，请先在 Excel 中重新计算并保存。');
+          check(type !== 'e', addr + ' 含 Excel 错误值。');
+          if (type === 's') {
+            check(/^\d+$/.test(value) && strings[+value] !== undefined);
+            value = strings[+value];
+          } else if (type === 'inlineStr') value = text(c);
+          else if (type === 'b') value = value === '1' ? 'True' : 'False';
+          else if (!type || type === 'n') {
+            const f = formats[Number(c.getAttribute('s'))] || '';
+            if (/^0{2,30}$/.test(f) && /^\d+$/.test(value)) value = value.padStart(f.length, '0');
+          }
+          fields.push(value);
+        }
+        table.add(fields, no);
+      }
+      return table.finish();
+    }
+    return {
+      name,
+      names,
+      read
+    };
+  }
+  async function open(file) {
+    check(file.size <= 15000000, '单文件最多 15 MB，请拆分后处理。');
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (/\.xlsx$/i.test(file.name)) return workbook(bytes, file.name);
+    check(/\.(csv|tsv)$/i.test(file.name), '请选择 CSV、TSV 或 XLSX 格式的表格。');
+    const t = Ledger.parseCSV(Ledger.decode(bytes), file.name);
+    return {
+      name: file.name,
+      names: [],
+      read: async () => t
+    };
+  }
+
+  function column(i) {
+    let s = '';
+    for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s;
+    return s;
+  }
+  const escape = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/\r/g, '&#13;');
+
+  function xmlSheet(rows) {
+    const cols = rows[0].map((v, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + (i ===
+      0 ? 27 : Math.max(17, v.length * 2 + 5)) + '" customWidth="1"/>').join('');
+    const lines = rows.map((row, r) => {
+      const cells = row.map((v, i) => {
+        if (v == null) return '';
+        const a = '<c r="' + column(i) + (r + 1) + '"';
+        if (typeof v === 'number') return a + '><v>' + v + '</v></c>';
+        const s = Ledger.plain(v);
+        if (typeof v === 'bigint' && s.replace(/[.\-]/g, '').length <= 15) return a +
+          ' s="2"><v>' + s + '</v></c>';
+        return a + ' t="inlineStr" s="' + (r ? 0 : 1) + '"><is><t xml:space="preserve">' + escape(
+          s) + '</t></is></c>';
+      }).join('');
+      return '<row r="' + (r + 1) + '"' + (r ? '' : ' ht="26" customHeight="1"') + '>' + cells +
+        '</row>';
+    });
+    return pre + '<worksheet xmlns="' + main +
+      '"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' +
+      cols + '</cols><sheetData>' + lines.join('') + '</sheetData><autoFilter ref="A1:' + column(rows[0]
+        .length - 1) + rows.length + '"/></worksheet>';
+  }
+
+  function write(sheets) {
+    const entries = {},
+      names = Object.keys(sheets);
+    let types = '',
+      refs = '',
+      tabs = '';
+
+    function add(id, path, type, mime) {
+      refs += '<Relationship Id="rId' + id + '" Type="' + rel + '/' + type + '" Target="' + path + '"/>';
+      types += '<Override PartName="/xl/' + path +
+        '" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.' + mime + '+xml"/>';
+    }
+    names.forEach((name, i) => {
+      const id = i + 1,
+        path = 'worksheets/sheet' + id + '.xml';
+      tabs += '<sheet name="' + escape(name) + '" sheetId="' + id + '" r:id="rId' + id + '"/>';
+      add(id, path, 'worksheet', 'worksheet');
+      entries['xl/' + path] = xmlSheet(sheets[name]);
+    });
+    add(names.length + 1, 'styles.xml', 'styles', 'styles');
+    entries['xl/styles.xml'] = pre + '<styleSheet xmlns="' + main +
+      '"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF5946DB"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    entries['xl/workbook.xml'] = pre + '<workbook xmlns="' + main + '" xmlns:r="' + rel + '"><sheets>' +
+      tabs + '</sheets></workbook>';
+    entries['xl/_rels/workbook.xml.rels'] = pre + '<Relationships xmlns="' + pkg + '">' + refs +
+      '</Relationships>';
+    entries['_rels/.rels'] = pre + '<Relationships xmlns="' + pkg + '"><Relationship Id="rId1" Type="' +
+      rel + '/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    entries['[Content_Types].xml'] = pre + '<Types xmlns="' + base +
+      'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      types + '</Types>';
+    return zip(entries);
+  }
+  return {
+    open,
+    write
+  };
+})();
+if (typeof module !== 'undefined') module.exports = Workbook;
+
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  } [c]));
+  const icon = id => '<svg aria-hidden="true"><use href="#i-' + id + '"/></svg>';
+  const dialog = document.querySelector('dialog');
+  let timer;
+
+  function notify(msg, isError = false) {
+    clearTimeout(timer);
+    $('error').hidden = $('notice').hidden = true;
+    const el = $(isError ? 'error' : 'notice');
+    el.hidden = false;
+    el.textContent = msg;
+    timer = setTimeout(() => {
+      el.hidden = true;
+    }, isError ? 8500 : 2700);
+  }
+  $('error').onclick = () => {
+    $('error').hidden = true;
+  };
+
+  function guard(fn) {
+    return async (...args) => {
+      try {
+        $('error').hidden = true;
+        await fn(...args);
+      } catch (e) {
+        notify(e.message || '无法完成操作，请检查文件。', true);
+      }
+    };
+  }
+
+  function on(id, fn) {
+    $(id).onclick = guard(fn);
+  }
+
+  function modal(title, html) {
+    $('dTitle').textContent = title;
+    $('dBody').innerHTML = html;
+    dialog.showModal();
+  }
+  on('close', () => dialog.close());
+  dialog.onclick = e => {
+    if (e.target === dialog && e.clientY < dialog.getBoundingClientRect().top) dialog.close();
+  };
+  on('privacy', () => modal('文件只在本机处理',
+    '<p>表格和图片由当前浏览器直接读取。此页面没有上传接口、分析脚本或云端存储，不会自动保存工作记录。</p><p>刷新或关闭页面即可清除当前工作。导出的文件仍会留在你的下载目录。共用设备上请妥善处理下载记录。</p>'
+    ));
+  on('help', () => modal('对账口径',
+    '<p><b>按组核对</b>　选定匹配列，相同值合并汇总。多个店铺共用订单号时，可添加店铺列。匹配时去除首尾空格、区分大小写，保留 CSV 编号前导零。</p><p><b>手续费与退款</b>　按左表每笔金额乘以费率，四舍五入到分，再汇总。退款请填负数，按相同比例退费。已扣费的数据请设为 0%。</p><p><b>差额与容差</b>　左表原额减手续费，再减右表到账。正数表示少到，负数表示多到。容差包含边界，笔数单独检查。两边都选「只核笔数」可跳过金额。</p><p>两表应使用相同币种和账期。不做汇率换算，金额小于一分的非零尾数会报错。Excel 使用缓存值，日期可能显示为数字。CSV 行号按逻辑记录计算，表头和空行计入编号。</p>'
+    ));
+  $('offline').href = location.href.split('#')[0];
+  on('desktop', () => modal('Linux 桌面版',
+    '<p>方寸 2.0.0 支持 x86_64 Linux。可从发行包取得 Fangcun-2.0.0-customer.zip，解压后为 AppImage 添加执行权限并打开。</p><p>在网页版选好列和费率后导出流程 JSON，桌面版导入该流程，按左、右顺序重新选择文件。流程只保存列名与参数，不包含账单数据。TSV 请先另存为 CSV。</p>' +
+    (desktopURL ? '<a href="' + esc(desktopURL) + '" download>下载 Linux 客户包</a>' : '')));
+  const menus = [...document.querySelectorAll('nav button')];
+  for (const btn of menus) btn.onclick = () => {
+    menus.forEach(b => {
+      $(b.dataset.view).hidden = b !== btn;
+      b.setAttribute('aria-pressed', b === btn);
+    });
+    document.title = '方寸办公 · ' + btn.textContent.trim();
+    $('error').hidden = true;
+    window.scrollTo(0, 0);
+  };
+
+  function save(name, content, type = 'text/plain;charset=utf-8') {
+    const href = URL.createObjectURL(content instanceof Blob ? content : new Blob([content], {
+      type
+    }));
+    const link = document.createElement('a');
+    link.href = href;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 30000);
+  }
+  const csv = (name, rows) => save(name + '.csv', Ledger.csv(rows), 'text/csv;charset=utf-8');
+  const xlsx = (name, sheets) => save(name + '.xlsx', Workbook.write(sheets));
+
+  function drop(target, input, read) {
+    const handle = guard(async files => {
+      if (files.length) await read([...files]);
+    });
+    input.onchange = () => {
+      handle(input.files);
+      input.value = '';
+    };
+    target.onclick = () => input.click();
+    target.ondragover = e => {
+      e.preventDefault();
+      target.classList.add('active');
+    };
+    target.ondragleave = () => target.classList.remove('active');
+    target.ondrop = e => {
+      e.preventDefault();
+      target.classList.remove('active');
+      handle(e.dataTransfer.files);
+    };
+  }
+  const art = side =>
+    '<svg class="art" aria-hidden="true" viewBox="0 0 94 70"><defs><linearGradient id="card' + side +
+    '" x2=".6" y2="1"><stop stop-color="' + (side ? '#5bd0b1' : '#a298ff') +
+    '"/><stop offset="1" stop-color="' + (side ? '#11a783' : '#6854e8') +
+    '"/></linearGradient></defs><ellipse cx="47" cy="63" rx="34" ry="4" fill="' + (side ? '#dcefeb' :
+      '#e7e4fc') +
+    '"/><g transform="rotate(-10 44 36)"><rect x="23" y="9" width="43" height="50" rx="5" fill="' + (side ?
+      '#a6e7d8' : '#c6bfff') +
+    '"/></g><rect x="28" y="6" width="44" height="54" rx="6" fill="white" stroke="' + (side ? '#bae4dd' :
+      '#d7d2fd') + '"/><path stroke="' + (side ? '#a3dbcd' : '#c1baf7') +
+    '" stroke-width="3" stroke-linecap="round" d="M37 16h17m-17 8h26M37 32h26M37 40h26m-14 8h14"/><rect x="15" y="28" width="32" height="29" rx="6" fill="url(#card' +
+    side +
+    ')"/><path d="M31 50V35m-6 6 6-6 6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const names = ['left', 'right'],
+    sideNames = ['左表', '右表'];
+  let books = [null, null],
+    tables = [null, null],
+    selected = [
+      [],
+      []
+    ],
+    amounts = ['', ''],
+    config = null,
+    report, page = 0;
+  let keyCount = 1,
+    version = 0,
+    busy = false;
+
+  function guess(t, re) {
+    return t.header.find(k => re.test(k)) || '';
+  }
+
+  function selectDefault(side) {
+    const t = tables[side];
+    if (!t) return;
+    const k = names[side];
+    selected[side] = config ? Ledger.keys(t, config[k + '_key']) : [guess(t,
+      /订单号|商户单号|流水号|交易单号|单据号|order.?id/i) || t.header[0]];
+    amounts[side] = config ? (config[k + '_amount'] || config[side ? 'left_amount' : 'right_amount'])
+    .trim() : guess(t, /金额|实收|应收|到账|amount|price/i);
+  }
+
+  function selectHTML(id, label, choices, current, placeholder = '', disabled = false) {
+    const missing = current && !choices.includes(current);
+    const options = [...(placeholder ? [''] : []), ...choices];
+    return '<label>' + label + '<select id="' + id + '" ' + (disabled ? 'disabled' : '') + '>' +
+      (missing ? '<option selected value="' + esc(current) + '">缺少 ' + esc(current) + '</option>' : '') +
+      options.map(v => '<option value="' + esc(v) + '" ' + (v === current ? 'selected' : '') + '>' + esc(
+        v || placeholder) + '</option>').join('') + '</select></label>';
+  }
+
+  function ready() {
+    const complete = tables.every(Boolean) && !busy;
+    $('run').disabled = $('exportFlow').disabled = !complete;
+    $('moreKey').disabled = !complete || keyCount >= Math.min(...tables.map(t => t?.header.length || 0));
+    $('swap').disabled = busy || !tables.some(Boolean);
+    $('reset').hidden = !(config || tables.some(Boolean));
+    $('accept').hidden = !$('reset').hidden;
+    $('columnsHelp').textContent = complete ? '多列按上下顺序配对' : '选择文件后可调整列名';
+    $('flowStatus').hidden = !config;
+  }
+
+  function renderSlot(side) {
+    const k = names[side],
+      t = tables[side],
+      book = books[side],
+      slot = $(k + 'Slot');
+    const head = '<div class="side"><span><b>' + sideNames[side] + '</b>' + (side ? '到账明细' : '订单明细') +
+      '</span></div><input type="file" id="' + k + 'File" accept=".csv,.tsv,.xlsx" hidden>';
+    let box = '<button class="drop" id="' + k + 'Pick">' + art(side) +
+      '<span class="prompt"><strong>选择文件</strong> 或拖入此处</span><span class="small">单个文件不超过 15 MB</span></button>';
+    let labels = '';
+    if (t) {
+      const preview = [t.header, ...t.rows.slice(0, 2).map(r => r.cells)].map((row, j) => '<tr>' + row
+        .slice(0, 3).map(v => j ? '<td>' + esc(v) + '</td>' : '<th>' + esc(v) + '</th>').join('') +
+        '</tr>').join('');
+      box = '<div class="ready"><div class="filename">' + icon('table') + '<b title="' + esc(t.name) +
+        '">' + esc(t.name) + '</b><button class="link" id="' + k +
+        'Pick">更换</button></div><p class="small">' + t.rows.length + ' 条数据 · ' + t.header.length +
+        ' 列</p><table>' + preview + '</table></div>';
+      if (book.names.length) box += selectHTML(k + 'Sheet', '工作表', book.names, t.sheet);
+    }
+    const h = t?.header || [];
+    labels = '<div class="labels">' + selectHTML(k + 'Key0', '匹配列', h, selected[side][0], t ? '' : '请选择', !
+      t) + selectHTML(k + 'Amount', '金额列', h, amounts[side], t ? '只核笔数' : '请选择', !t) + '</div>';
+    for (let j = 1; j < keyCount; j++) {
+      labels += '<div class="moreRow">' + selectHTML(k + 'Key' + j, '匹配列 ' + (j + 1), h, selected[side][
+        j] || '', '请选择', !t) + (side ? '<button data-key="' + j + '" aria-label="删除第 ' + (j + 1) +
+        ' 个匹配列">' + icon('close') + '</button>' : '') + '</div>';
+    }
+    slot.innerHTML = head + box + labels;
+    drop($(k + 'Pick'), $(k + 'File'), files => load(files, side));
+    for (let j = 0; j < keyCount; j++) $(k + 'Key' + j).onchange = e => {
+      selected[side][j] = e.target.value;
+    };
+    $(k + 'Amount').onchange = e => {
+      amounts[side] = e.target.value;
+    };
+    for (const btn of slot.querySelectorAll('[data-key]')) btn.onclick = () => {
+      selected.forEach(a => a.splice(+btn.dataset.key, 1));
+      keyCount--;
+      render();
+    };
+    if ($(k + 'Sheet')) $(k + 'Sheet').onchange = guard(async e => {
+      const id = ++version;
+      busy = true;
+      ready();
+      try {
+        const next = await book.read(e.target.value);
+        if (id === version) {
+          tables[side] = next;
+          selectDefault(side);
+        }
+      } finally {
+        if (id === version) {
+          busy = false;
+          render();
+        }
+      }
+    });
+  }
+
+  function render() {
+    renderSlot(0);
+    renderSlot(1);
+    ready();
+  }
+
+  function selectedSheet(side, o = config) {
+    return (side ? (o?.right_sheet || o?.sheet) : o?.sheet)?.trim() || undefined;
+  }
+  async function load(files, side) {
+    if (files.length > 2) throw new Error('请一次选择一张或两张表。');
+    if (busy) throw new Error('请等待当前表格读取完成。');
+    const id = ++version;
+    busy = true;
+    ready();
+    $('columnsHelp').textContent = '正在读取表格…';
+    try {
+      const incoming = await Promise.all(files.map(async (file, i) => {
+        const idx = files.length === 2 ? i : side;
+        const book = await Workbook.open(file),
+          t = await book.read(selectedSheet(idx));
+        return {
+          idx,
+          book,
+          t
+        };
+      }));
+      if (id !== version) return;
+      for (const {
+          idx,
+          book,
+          t
+        }
+        of incoming) {
+        books[idx] = book;
+        tables[idx] = t;
+        selectDefault(idx);
+      }
+      keyCount = Math.max(keyCount, ...selected.map(a => a.length));
+    } finally {
+      if (id === version) {
+        busy = false;
+        render();
+      }
+    }
+  }
+
+  function setRules(o) {
+    $('rate').value = o.fee_rate.replace(/[％%]$/, '') || '0';
+    $('tol').value = o.tolerance || '0.00';
+    $('trace').checked = o.trace;
+  }
+
+  function reset() {
+    version++;
+    busy = false;
+    books = [null, null];
+    tables = [null, null];
+    selected = [
+      [],
+      []
+    ];
+    amounts = ['', ''];
+    keyCount = 1;
+    config = null;
+    report = null;
+    setRules({
+      fee_rate: '0',
+      tolerance: '0.00',
+      trace: true
+    });
+    render();
+  }
+  on('reset', reset);
+  on('swap', () => {
+    [books, tables, selected, amounts].forEach(a => a.reverse());
+    config = null;
+    render();
+  });
+  on('moreKey', () => {
+    keyCount++;
+    render();
+  });
+  on('demo', () => {
+    reset();
+    samples.forEach((text, i) => {
+      const name = i ? '结算.csv' : '订单.csv';
+      tables[i] = Ledger.parseCSV(text, name);
+      books[i] = {
+        name,
+        names: [],
+        read: async () => tables[i]
+      };
+      selectDefault(i);
+    });
+    render();
+    notify('练习表已载入，点击「开始对账」查看差异。');
+    if (innerWidth <= 890) $('run').scrollIntoView({
+      block: 'center'
+    });
+  });
+  on('importFlow', () => $('flow').click());
+  $('flow').onchange = guard(async e => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    if (f.size > 128000) throw new Error('工作流 JSON 过大。');
+    let raw;
+    try {
+      raw = JSON.parse((await f.text()).replace(/^\uFEFF/, ''));
+    } catch {
+      throw new Error('无法识别工作流 JSON。');
+    }
+    if (busy) throw new Error('请等待表格读取完成。');
+    const o = Ledger.flow(raw),
+      id = ++version;
+    const next = await Promise.all(books.map((book, i) => book ? book.read(selectedSheet(i, o)) :
+      null));
+    if (id !== version) return;
+    tables = next;
+    config = o;
+    setRules(o);
+    for (const i of [0, 1]) selectDefault(i);
+    keyCount = Math.max(1, ...selected.map(a => a.length));
+    $('flowStatus').textContent = '已导入流程 · ' + f.name + '　请核实列名与费率。';
+    busy = false;
+    render();
+  });
+
+  function options() {
+    if (!tables.every(Boolean)) throw new Error('请先选择两份账单。');
+    for (const i of [0, 1]) {
+      if (selected[i].length !== keyCount || new Set(selected[i]).size !== keyCount || selected[i].some(k =>
+          !tables[i].header.includes(k))) throw new Error(sideNames[i] + '匹配列无效，请检查是否重复或为空。');
+      if (amounts[i] && !tables[i].header.includes(amounts[i])) throw new Error(sideNames[i] + '金额列不存在。');
+    }
+    if (!!amounts[0] !== !!amounts[1]) throw new Error('请为两边都指定金额列，或两边都选择「只核笔数」。');
+    const o = {
+      left_key: selected[0],
+      right_key: selected[1],
+      left_amount: amounts[0],
+      right_amount: amounts[1],
+      fee_rate: $('rate').value.trim() || '0',
+      tolerance: $('tol').value.trim() || '0',
+      trace: $('trace').checked,
+      sheet: books[0].names.length ? tables[0].sheet : '',
+      right_sheet: books[1].names.length ? tables[1].sheet : ''
+    };
+    if (Ledger.percent(o.fee_rate) && !amounts[0]) throw new Error('请指定金额列，或将费率设为 0。');
+    if (Ledger.money(o.tolerance, '金额容差') < 0n) throw new Error('金额容差不能为负。');
+    return o;
+  }
+  on('exportFlow', () => {
+    const o = options();
+    for (const i of [0, 1]) {
+      const k = names[i] + '_key',
+        v = o[k].join(',');
+      if (JSON.stringify(Ledger.keys(tables[i], v)) !== JSON.stringify(o[k])) throw new Error(
+        '匹配列中的逗号可能造成歧义，请先调整列名。');
+      o[k] = v;
+    }
+    save('fangcun-reconcile.json', JSON.stringify({
+      name: '两表对账',
+      steps: [{
+        id: 'sheet_reconcile',
+        options: o
+      }]
+    }, null, 2), 'application/json');
+  });
+  const fmt = n => Ledger.plain(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const count = n => Number(n).toLocaleString('en-US');
+
+  function showReport() {
+    const r = report;
+    $('setup').hidden = true;
+    $('result').hidden = false;
+    $('notice').hidden = true;
+    $('sources').textContent = tables.map(t => t.name + ' · ' + count(t.rows.length) + ' 笔').join('　/　');
+    const figures = [
+      ['匹配值总组数', count(r.groups.length), ''],
+      ['一致', count(r.counts['一致']), 'green'],
+      ['需复核', count(r.diff.length), r.diff.length ? 'danger' : '']
+    ];
+    if (r.monetary) figures.push(['扣费后差额（元）', fmt(r.delta), '']);
+    else figures.push(['核对方式', '仅笔数', '']);
+    $('metrics').innerHTML = figures.map(([k, v, c]) => '<div><span class="small">' + k +
+        '</span><b class="' + c + '">' + v + '</b></div>').join('') +
+      (r.monetary ? '<p><span>左表原额 ' + fmt(r.gross) + '</span><span>手续费 ' + fmt(r.fees) +
+        '</span><span>扣费后应收 ' + fmt(r.gross - r.fees) + '</span><span>右表到账 ' + fmt(r.settled) +
+        '</span><span>容差 ' + fmt(r.tol) + ' 元</span></p>' : '');
+    $('filter').innerHTML = '<option value="diff">全部差异 · ' + count(r.diff.length) +
+      '</option><option value="all">全部订单 · ' + count(r.groups.length) + '</option>' + Ledger.statuses.map(
+        k => '<option value="' + k + '">' + k + ' · ' + count(r.counts[k]) + '</option>').join('');
+    $('filter').value = r.diff.length ? 'diff' : 'all';
+    $('query').value = '';
+    $('traceCSV').hidden = !r.sheets['异常定位'];
+    page = 0;
+    list();
+    window.scrollTo(0, 0);
+  }
+
+  function list() {
+    const filter = $('filter').value,
+      q = $('query').value.trim().toLowerCase();
+    const rows = report.groups.filter(g => (filter === 'all' || (filter === 'diff' ? g.status !== '一致' : g
+      .status === filter)) && g.key.some(k => k.toLowerCase().includes(q)));
+    const pages = Math.max(1, Math.ceil(rows.length / 30)),
+      visible = rows.slice(page * 30, page * 30 + 30);
+    const h = ['匹配值', '核对结果', '左 / 右笔数', ...(report.monetary ? ['左表原额', '手续费', '右表到账', '扣费后差额'] : []),
+      '原始记录'
+    ];
+    $('details').innerHTML = '<thead><tr>' + h.map(s => '<th>' + s + '</th>').join('') +
+      '</tr></thead><tbody>' +
+      (visible.map((g, i) => '<tr><td>' + g.key.map(esc).join(' / ') + '</td><td><span class="badge ' + (g
+            .status === '一致' ? 'ok' : '') + '">' + g.status + '</span></td><td>' + g.n.join(' / ') +
+          '</td>' +
+          (report.monetary ? '<td>' + fmt(g.sum[0]) + '</td><td>' + fmt(g.fee) + '</td><td>' + fmt(g.sum[
+            1]) + '</td><td class="' + (g.delta ? 'danger' : '') + '">' + fmt(g.delta) + '</td>' : '') +
+          '<td><button data-index="' + i + '" class="link">查看 ' + g.refs.length + ' 笔</button></td></tr>')
+        .join('') || '<tr><td colspan="' + h.length + '">没有符合条件的记录</td></tr>') + '</tbody>';
+    $('details').onclick = e => {
+      const b = e.target.closest('button');
+      if (b) showRefs(visible[+b.dataset.index]);
+    };
+    $('totalRows').textContent = '共 ' + count(rows.length) + ' 组';
+    $('page').textContent = (page + 1) + ' / ' + pages;
+    $('prev').disabled = page === 0;
+    $('next').disabled = page >= pages - 1;
+  }
+
+  function showRefs(g) {
+    const head = '<p>' + g.status + '　' + (report.monetary ? '扣费后差额 ' + fmt(g.delta) + ' 元' : '') + '</p>';
+    modal(g.key.join(' / '), head + '<div class="scroll"><table><tr><th>来源与原始行号</th>' + (report.monetary ?
+        '<th>原额</th><th>手续费</th><th>净额</th>' : '') + '</tr>' +
+      g.refs.slice(0, 500).map(x => '<tr><td>' + sideNames[x.side] + ' · 第 ' + x.no + ' 行</td>' + (report
+        .monetary ? '<td>' + fmt(x.value) + '</td><td>' + (x.side ? '—' : fmt(x.charge)) + '</td><td>' +
+        fmt(x.value - x.charge) + '</td>' : '') + '</tr>').join('') +
+      '</table></div><p class="small">行号包含表头。' + (g.refs.length > 500 ? '此处仅预览前 500 条记录。' : '') + '</p>');
+  }
+  on('run', () => {
+    report = Ledger.reconcile(...tables, options());
+    showReport();
+  });
+  on('back', () => {
+    $('result').hidden = true;
+    $('setup').hidden = false;
+    report = null;
+    window.scrollTo(0, 0);
+  });
+  on('diffCSV', () => csv('差异明细', report.sheets['差异明细']));
+  on('traceCSV', () => csv('异常定位', report.sheets['异常定位']));
+  on('book', () => xlsx('两表对账', report.sheets));
+  $('filter').onchange = $('query').oninput = () => {
+    page = 0;
+    list();
+  };
+  on('prev', () => {
+    page--;
+    list();
+  });
+  on('next', () => {
+    page++;
+    list();
+  });
+  render();
+  let inputs = [],
+    merged = null;
+  const mergeLabel = $('mergeDrop').innerHTML;
+  drop($('mergeDrop'), $('mergeFiles'), files => {
+    if (files.length > 20 || files.reduce((s, f) => s + f.size, 0) > 30000000) throw new Error(
+      '每次最多 20 个文件，总计 30 MB。');
+    inputs = files;
+    $('merged').hidden = true;
+    $('mergeDrop').textContent = '已选 ' + files.length + ' 份文件 · ' + files.map(f => f.name).join('、') +
+      '（点击更换）';
+  });
+  on('mergeClear', () => {
+    inputs = [];
+    merged = null;
+    $('mergeDrop').innerHTML = mergeLabel;
+    $('merged').hidden = true;
+  });
+  $('source').onchange = $('distinct').onchange = () => {
+    $('merged').hidden = true;
+  };
+  on('mergeGo', async () => {
+    if (!inputs.length) throw new Error('请先选择需要整理的表格。');
+    const local = inputs,
+      all = [];
+    let cells = 0;
+    for (const file of local) {
+      const t = await (await Workbook.open(file)).read();
+      cells += t.header.length * t.rows.length;
+      if (cells > 900000) throw new Error('表格数据超过 90 万个单元格，请分批处理。');
+      all.push(t);
+    }
+    if (local !== inputs) return;
+    merged = Ledger.merge(all, $('distinct').checked, $('source').checked);
+    $('merged').querySelector('p').textContent = '已整理 ' + (merged.rows.length - 1) + ' 条数据，删除 ' +
+      merged.removed + ' 条重复记录。';
+    $('merged').hidden = false;
+  });
+  on('mergeCSV', () => csv('整理结果', merged.rows));
+  on('mergeBook', () => xlsx('整理结果', {
+    '合并结果': merged.rows
+  }));
+
+  function cleanText() {
+    let lines = $('raw').value ? $('raw').value.split('\n') : [];
+    const before = lines.length;
+    if ($('trim').checked) lines = lines.map(s => s.trim());
+    if ($('blank').checked) lines = lines.filter(s => s.trim());
+    if ($('unique').checked) lines = Array.from(new Set(lines));
+    if ($('sort').checked) lines.sort(new Intl.Collator('zh-CN', {
+      numeric: true
+    }).compare);
+    $('clean').value = lines.join('\n');
+    $('textStats').textContent = before + ' 行 → ' + lines.length + ' 行';
+    $('txtDown').disabled = $('txtCopy').disabled = !lines.length;
+  }
+  $('text').oninput = cleanText;
+  cleanText();
+  on('textSample', () => {
+    $('raw').value = '  青柠书店 \n白鹭工坊\n\n青柠书店\n  拾光咖啡\n白鹭工坊';
+    cleanText();
+  });
+  on('txtClear', () => {
+    $('raw').value = '';
+    cleanText();
+  });
+  on('txtDown', () => save('清洗结果.txt', $('clean').value));
+  on('txtCopy', async () => {
+    try {
+      await navigator.clipboard.writeText($('clean').value);
+      notify('已复制清洗结果。');
+    } catch {
+      $('clean').select();
+      notify('内容已选中，请使用系统复制快捷键。');
+    }
+  });
+  let picture, output, imageVersion = 0;
+  const photoLabel = $('photoDrop').innerHTML;
+
+  function clearPic() {
+    imageVersion++;
+    picture = null;
+    output = null;
+    for (const id of ['before', 'after']) {
+      URL.revokeObjectURL($(id).src);
+      $(id).removeAttribute('src');
+    }
+    $('pictures').hidden = true;
+    $('picSave').disabled = true;
+    $('photoDrop').innerHTML = photoLabel;
+  }
+  const KB = n => (n / 1024).toFixed(1) + ' KB';
+  async function resize() {
+    if (!picture) throw new Error('请先选择图片。');
+    const id = ++imageVersion;
+    const limit = +$('limit').value,
+      quality = +$('quality').value;
+    if (!Number.isInteger(limit) || limit < 32 || limit > 6000 || quality < 1 || quality > 100)
+    throw new Error('最长边须为 32 到 6000 的整数，质量在 1 到 100 之间。');
+    const w = picture.naturalWidth,
+      h = picture.naturalHeight,
+      scale = Math.min(1, limit / Math.max(w, h));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * scale));
+    c.height = Math.max(1, Math.round(h * scale));
+    const g = c.getContext('2d'),
+      fmt = $('format').value;
+    if (fmt === 'jpeg') {
+      g.fillStyle = 'white';
+      g.fillRect(0, 0, c.width, c.height);
+    }
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(picture, 0, 0, c.width, c.height);
+    const blob = await new Promise(resolve => c.toBlob(resolve, 'image/' + fmt, quality / 100));
+    if (id !== imageVersion) return;
+    if (blob?.type !== 'image/' + fmt) throw new Error('浏览器不支持该输出格式，请选择 JPEG 或 PNG。');
+    output = blob;
+    URL.revokeObjectURL($('after').src);
+    $('after').src = URL.createObjectURL(blob);
+    $('compressed').textContent = '输出 ' + c.width + ' × ' + c.height + ' · ' + KB(blob.size);
+    $('pictures').hidden = false;
+    $('picSave').disabled = false;
+  }
+  drop($('photoDrop'), $('photo'), async files => {
+    const f = files[0];
+    if (files.length !== 1 || !['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size >
+      15000000) throw new Error('请放入一张 15 MB 以内的 JPG、PNG 或 WebP 图片。');
+    clearPic();
+    const id = imageVersion,
+      img = new Image();
+    img.src = URL.createObjectURL(f);
+    try {
+      await img.decode();
+    } catch {
+      URL.revokeObjectURL(img.src);
+      throw new Error('浏览器无法读取图片。');
+    }
+    if (id !== imageVersion) {
+      URL.revokeObjectURL(img.src);
+      return;
+    }
+    if (img.naturalWidth * img.naturalHeight > 24000000) {
+      URL.revokeObjectURL(img.src);
+      throw new Error('图片超过 2400 万像素。');
+    }
+    picture = img;
+    $('before').src = img.src;
+    $('original').textContent = '原图 ' + img.naturalWidth + ' × ' + img.naturalHeight + ' · ' + KB(f
+      .size);
+    $('photoDrop').textContent = f.name + '（点击更换）';
+    await resize();
+  });
+  $('image').oninput = e => {
+    if (e.target.id !== 'photo') {
+      if (picture) imageVersion++;
+      $('picSave').disabled = true;
+      $('quality').disabled = $('format').value === 'png';
+    }
+  };
+  on('resize', resize);
+  on('picClear', clearPic);
+  on('picSave', () => save('处理结果.' + (output.type === 'image/jpeg' ? 'jpg' : output.type.split('/')[1]),
+    output));
+})();
+</script>
+</body></html>
