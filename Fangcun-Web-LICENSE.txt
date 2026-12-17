@@ -1,0 +1,11 @@
+方寸办公网页版 2.0.0 · 许可与来源
+
+本目录的 HTML、CSS、JavaScript、构建与测试脚本为方寸办公项目代码。
+软件使用和分发遵循项目权利人与使用方之间的许可约定。本目录未另行指定开源许可证。
+方寸标志沿用同项目 office/static/logo.svg。订单与结算练习样本来自项目
+first-order/demo/ 的模拟数据。测试对照的桌面结果来自 first-order/benchmark/results/。
+
+运行时不含第三方脚本包、WASM、外部字体、图标库或 CDN 资源。
+表格解析、金额运算和 Excel 写入由项目自行实现，使用浏览器原生接口。
+浏览器、Python、Node.js、Playwright、openpyxl 和 Pillow 仅作为用户环境或
+开发测试工具，未打包进本网页。桌面版及其依赖另附相应许可和源码说明。
